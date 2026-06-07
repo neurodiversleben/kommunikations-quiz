@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Wie wirst du am häufigsten falsch verstanden? — neurodiversleben</title>
+<meta name="description" content="Ein kurzes Quiz: Finde heraus, welches Kommunikations-Missverständnis deins ist — und was wirklich dahintersteckt." />
+
+<!-- ===================================================================
+     META PIXEL  (dieselbe ID wie im Dopamin-Quiz)
+     =================================================================== -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1850603119282068');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1850603119282068&ev=PageView&noscript=1"/></noscript>
+<!-- =================================================================== -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Epilogue:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --cream:#f2f0eb;
+    --ink:#18160f;
+    --lila:#5b2d8e;
+    --lime:#c8e832;
+    --ink-soft:#56524a;
+    --line:#d9d6cd;
+    --card:#fbfaf7;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Epilogue',sans-serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding:32px 20px 64px;
+  }
+  .wrap{width:100%;max-width:620px;margin:0 auto;}
+
+  /* subtle grain so it isn't a flat fill */
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    opacity:.035;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .wrap{position:relative;z-index:1;}
+
+  .brand{
+    font-family:'Syne',sans-serif;font-weight:700;font-size:.82rem;
+    letter-spacing:.18em;text-transform:uppercase;color:var(--lila);
+    margin-bottom:28px;
+  }
+
+  h1{
+    font-family:'Syne',sans-serif;font-weight:800;
+    font-size:clamp(2rem,6vw,2.9rem);line-height:1.04;
+    letter-spacing:-.01em;margin-bottom:18px;
+  }
+  h1 .mark{
+    background:linear-gradient(180deg,transparent 58%,var(--lime) 58%);
+    padding:0 .06em;
+  }
+  .lede{font-size:1.08rem;color:var(--ink-soft);margin-bottom:30px;max-width:52ch;}
+
+  .btn{
+    font-family:'Syne',sans-serif;font-weight:700;font-size:1.02rem;
+    background:var(--ink);color:var(--cream);
+    border:none;border-radius:999px;padding:16px 30px;cursor:pointer;
+    transition:transform .15s ease, background .2s ease;
+    display:inline-flex;align-items:center;gap:.5em;
+  }
+  .btn:hover{transform:translateY(-2px);background:var(--lila);}
+  .btn:active{transform:translateY(0);}
+  .btn.lime{background:var(--lime);color:var(--ink);}
+  .btn.lime:hover{background:var(--ink);color:var(--lime);}
+
+  /* progress */
+  .progress{
+    display:flex;gap:6px;margin-bottom:28px;
+  }
+  .progress span{
+    height:5px;flex:1;border-radius:99px;background:var(--line);
+    transition:background .3s ease;
+  }
+  .progress span.done{background:var(--lila);}
+  .progress span.current{background:var(--ink);}
+
+  .qcount{
+    font-family:'Syne',sans-serif;font-weight:600;font-size:.8rem;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);
+    margin-bottom:12px;
+  }
+  .qtext{
+    font-family:'Syne',sans-serif;font-weight:700;
+    font-size:clamp(1.35rem,3.6vw,1.7rem);line-height:1.18;margin-bottom:26px;
+  }
+
+  .answers{display:flex;flex-direction:column;gap:12px;}
+  .answer{
+    text-align:left;background:var(--card);border:1.5px solid var(--line);
+    border-radius:16px;padding:17px 20px;font-size:1.02rem;color:var(--ink);
+    font-family:'Epilogue',sans-serif;cursor:pointer;line-height:1.4;
+    transition:border-color .15s ease, transform .12s ease, background .15s ease;
+  }
+  .answer:hover{border-color:var(--lila);transform:translateX(3px);}
+  .answer:active{background:#fff;}
+
+  /* card / screens */
+  .screen{display:none;animation:rise .45s ease both;}
+  .screen.active{display:block;}
+  @keyframes rise{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:none;}}
+
+  .stagger > *{opacity:0;animation:rise .5s ease forwards;}
+  .stagger > *:nth-child(1){animation-delay:.05s;}
+  .stagger > *:nth-child(2){animation-delay:.13s;}
+  .stagger > *:nth-child(3){animation-delay:.21s;}
+  .stagger > *:nth-child(4){animation-delay:.29s;}
+  .stagger > *:nth-child(5){animation-delay:.37s;}
+  .stagger > *:nth-child(6){animation-delay:.45s;}
+
+  /* result */
+  .result-kicker{
+    font-family:'Syne',sans-serif;font-weight:700;font-size:.82rem;
+    letter-spacing:.16em;text-transform:uppercase;color:var(--lila);margin-bottom:10px;
+  }
+  .result-type{
+    font-family:'Syne',sans-serif;font-weight:800;
+    font-size:clamp(2.1rem,7vw,3.1rem);line-height:1.02;margin-bottom:18px;
+  }
+  .result-type .mark{background:linear-gradient(180deg,transparent 58%,var(--lime) 58%);padding:0 .06em;}
+  .result-body{font-size:1.08rem;color:var(--ink);margin-bottom:16px;}
+  .result-body.soft{color:var(--ink-soft);}
+
+  .cta-card{
+    background:var(--ink);color:var(--cream);border-radius:22px;
+    padding:30px 26px;margin-top:30px;
+  }
+  .cta-card h3{
+    font-family:'Syne',sans-serif;font-weight:800;font-size:1.45rem;
+    line-height:1.12;margin-bottom:12px;color:#fff;
+  }
+  .cta-card p{color:#d8d4cb;margin-bottom:20px;font-size:1rem;}
+
+  /* email form */
+  .field{margin-bottom:14px;}
+  .field input[type=email]{
+    width:100%;font-family:'Epilogue',sans-serif;font-size:1.02rem;
+    padding:15px 18px;border-radius:12px;border:none;background:#fff;color:var(--ink);
+  }
+  .field input::placeholder{color:#9a968d;}
+  .formnote{font-size:.82rem;color:#a9a499;margin-top:12px;line-height:1.5;}
+  .formnote a{color:var(--lime);}
+
+  .restart{
+    margin-top:26px;background:none;border:none;color:var(--ink-soft);
+    font-family:'Epilogue',sans-serif;font-size:.92rem;cursor:pointer;
+    text-decoration:underline;text-underline-offset:3px;
+  }
+  .restart:hover{color:var(--ink);}
+
+  .foot{margin-top:40px;font-size:.8rem;color:#a09b90;text-align:center;}
+</style>
+</head>
+
+<body>
+<div class="wrap">
+
+  <!-- ============ START ============ -->
+  <section id="start" class="screen active stagger">
+    <div class="brand">neurodiversleben</div>
+    <h1>Wie wirst du am häufigsten <span class="mark">falsch verstanden</span>?</h1>
+    <p class="lede">Du meinst es gut — und trotzdem kommt es anders an. Fünf Fragen, und du weißt, welches Missverständnis deins ist. Und vor allem: was wirklich dahintersteckt.</p>
+    <button class="btn" onclick="startQuiz()">Los geht's →</button>
+  </section>
+
+  <!-- ============ QUIZ ============ -->
+  <section id="quiz" class="screen">
+    <div class="progress" id="progress"></div>
+    <div class="qcount" id="qcount"></div>
+    <div class="qtext" id="qtext"></div>
+    <div class="answers" id="answers"></div>
+  </section>
+
+  <!-- ============ RESULT ============ -->
+  <section id="result" class="screen">
+    <div class="stagger">
+      <div class="result-kicker">Dein Typ</div>
+      <div class="result-type" id="resultType"></div>
+      <div class="result-body" id="resultLead"></div>
+      <div class="result-body soft" id="resultBridge"></div>
+
+      <div class="cta-card">
+        <h3 id="ctaHead"></h3>
+        <p id="ctaText"></p>
+
+        <!-- ===========================================================
+             MAILERLITE — EMBEDDED FORM
+             Account-ID: 2344410
+             ▸ Lege in MailerLite eine NEUE Gruppe an, z. B.
+               "Quiz – Missverständnis-Typ", mit "Joins a group"-Trigger.
+             ▸ Erstelle ein Embedded Form für diese Gruppe und ersetze
+               die action-URL unten + die Feld-Namen durch die aus
+               deinem echten Embed-Code (wie beim Dopamin-Quiz).
+             ▸ Die zwei Hidden Fields quiz_typ und quiz_antworten
+               müssen als Custom Fields in MailerLite existieren.
+             =========================================================== -->
+        <form id="mlForm"
+              action="https://assets.mailerlite.com/jsonp/2344410/forms/DEINE_FORM_ID/subscribe"
+              method="post" target="_blank">
+          <div class="field">
+            <input type="email" name="fields[email]" id="emailInput"
+                   placeholder="deine@email.de" required />
+          </div>
+          <!-- Hidden Fields: füllt das Quiz automatisch -->
+          <input type="hidden" name="fields[quiz_typ]" id="field_typ" value="" />
+          <input type="hidden" name="fields[quiz_antworten]" id="field_antworten" value="" />
+          <button type="submit" class="btn lime" style="width:100%;justify-content:center;">
+            Schick mir den Guide-Einblick →
+          </button>
+        </form>
+        <p class="formnote">
+          Kein Spam, nur Post, die sich nach dir anfühlt. Abmelden jederzeit mit einem Klick.
+        </p>
+      </div>
+
+      <button class="restart" onclick="restart()">Quiz nochmal starten</button>
+    </div>
+  </section>
+
+  <div class="foot">© neurodiversleben · differently wired statt kaputt</div>
+</div>
+
+<script>
+/* ============================================================
+   DATEN
+   Jede Antwort trägt einen Typ-Schlüssel:
+   klartext · woertlich · rueckzug · tiefsee · maske
+   ============================================================ */
+const QUESTIONS = [
+  {
+    q: 'Du bekommst eine kurze Nachricht: „Ok.“ Dein erster Gedanke?',
+    a: [
+      { t:'maske',     text:'„Oh nein, was hab ich falsch gemacht?“ — und ich grüble den halben Tag.' },
+      { t:'woertlich', text:'Ok heißt ok. Ich denk mir nichts dabei.' },
+      { t:'klartext',  text:'Ich frag direkt zurück: „Alles gut? Klang knapp.“' },
+      { t:'rueckzug',  text:'Ehrlich? Ich antworte erst mal gar nicht, keine Kapazität.' },
+      { t:'tiefsee',   text:'War eh noch in meinem Thema vertieft, kaum registriert.' },
+    ]
+  },
+  {
+    q: 'Auf einer Party ertappst du dich am ehesten dabei, wie du…',
+    a: [
+      { t:'tiefsee',   text:'…40 Minuten über dein Spezialthema redest und die Zeit vergisst.' },
+      { t:'maske',     text:'…ständig checkst, ob du dich richtig verhältst, und danach erledigt bist.' },
+      { t:'rueckzug',  text:'…dich auf den Balkon verziehst, um kurz Ruhe zu haben.' },
+      { t:'klartext',  text:'…aus Versehen jemanden vor den Kopf stößt, weil du ehrlich warst.' },
+      { t:'woertlich', text:'…nicht merkst, dass „wir sollten mal…“ nur Floskel war, und schon einen Termin vorschlägst.' },
+    ]
+  },
+  {
+    q: 'Der Satz, den du am häufigsten zu hören bekommst:',
+    a: [
+      { t:'klartext',  text:'„Musst du das so direkt sagen?“' },
+      { t:'rueckzug',  text:'„Warum bist du auf einmal so kalt?“' },
+      { t:'tiefsee',   text:'„Du redest echt viel über das eine Thema.“' },
+      { t:'woertlich', text:'„Das war doch nicht so gemeint.“' },
+      { t:'maske',     text:'„Stell dich nicht so an.“' },
+    ]
+  },
+  {
+    q: 'Was kostet dich im Gespräch am meisten Kraft?',
+    a: [
+      { t:'maske',     text:'So zu tun, als wäre alles mühelos — plus die Angst, was Falsches zu sagen.' },
+      { t:'woertlich', text:'Ständig zu entschlüsseln, was wirklich gemeint ist.' },
+      { t:'rueckzug',  text:'Der Lärm, die Reize — irgendwann ist der Akku leer.' },
+      { t:'tiefsee',   text:'Mich kurz fassen, wenn ich eigentlich tief eintauchen will.' },
+      { t:'klartext',  text:'Dinge „weicher“ verpacken, als ich sie meine.' },
+    ]
+  },
+  {
+    q: 'Wenn es kracht, dann meistens, weil…',
+    a: [
+      { t:'woertlich', text:'…ich etwas wörtlich genommen habe, das anders gemeint war.' },
+      { t:'klartext',  text:'…meine Ehrlichkeit als Angriff ankam.' },
+      { t:'rueckzug',  text:'…mein Rückzug als Desinteresse gelesen wurde.' },
+      { t:'maske',     text:'…ich lange funktioniert habe und dann überlaufe.' },
+      { t:'tiefsee',   text:'…ich im Thema versunken war und mein Gegenüber sich übergangen fühlte.' },
+    ]
+  },
+];
+
+const RESULTS = {
+  klartext: {
+    name:'Klartext',
+    lead:'Du sagst, was Sache ist — und genau das ist gemeint als Respekt, nicht als Angriff. Für dich ist Ehrlichkeit die höflichste Form der Zuwendung: Du machst dir die Mühe der Wahrheit nur bei Menschen, die dir wichtig sind.',
+    bridge:'Trotzdem kommt deine Direktheit oft als schroff oder kalt an. Nicht, weil du kalt bist — sondern weil zwischen „ehrlich gemeint“ und „hart angekommen“ eine Übersetzung fehlt.',
+    ctaHead:'Diese Übersetzung gibt es jetzt zum Ausfüllen.',
+    ctaText:'Trag dich ein, und ich schicke dir einen Einblick in den Guide „So bin ich“ — mit den Sätzen, die rüberbringen, wie du es wirklich meinst.'
+  },
+  woertlich: {
+    name:'Wortwörtlich',
+    lead:'Du nimmst Worte beim Wort — und gehst davon aus, dass andere es genauso meinen. Das ist kein Mangel an Feingefühl, sondern eine andere Grundeinstellung: Du glaubst erst mal dem, was gesagt wird.',
+    bridge:'Das Problem entsteht im Ungesagten — bei Andeutungen, Ironie und dem „eigentlich war das anders gemeint“. Dann stehst du da und hast geraten, oft falsch. Dabei bräuchtest du nur eins: dass man dir klar sagt, was gemeint ist.',
+    ctaHead:'Genau das macht der Guide verhandelbar.',
+    ctaText:'Trag dich ein, und ich schicke dir einen Einblick in „So bin ich“ — inklusive der Bitte um klare Ansagen, die dir das Rätselraten abnimmt.'
+  },
+  rueckzug: {
+    name:'Rückzug',
+    lead:'Wenn dein Akku leer ist, wirst du still, gehst raus, brauchst Ruhe. Das ist kein Beziehungsabbruch und keine Strafe — es ist Selbstschutz. Stille ist deine Art, wieder aufzuladen.',
+    bridge:'Von außen wird dein Rückzug aber oft als Kälte oder Desinteresse gelesen. Dabei hat er fast nie mit der anderen Person zu tun. Was fehlt, ist die Erklärung: dass Stille bei dir Aufladen heißt, nicht Abwendung.',
+    ctaHead:'Diese Erklärung musst du nicht jedes Mal selbst liefern.',
+    ctaText:'Trag dich ein, und ich schicke dir einen Einblick in den Guide „So bin ich“ — den ausfüllbaren Zettel, den du weitergibst, statt dich immer neu zu erklären.'
+  },
+  tiefsee: {
+    name:'Tiefsee',
+    lead:'Wenn dich ein Thema packt, tauchst du tief — und teilst es. Dein Infodumping ist keine Selbstdarstellung, sondern ein Nähe-Angebot: Du gibst der anderen Person etwas, das dir wirklich wichtig ist.',
+    bridge:'Manchmal kommt das als „zu viel“ an, oder du übersiehst das Signal, dass es genug ist. Nicht aus Ignoranz — du merkst es nur nicht von allein. Was hilft, ist ein klares, freundliches Zeichen, kein genervtes Abblocken.',
+    ctaHead:'Wie das gelingt, steht im Guide.',
+    ctaText:'Trag dich ein, und ich schicke dir einen Einblick in „So bin ich“ — mit der Übersetzung, die aus „du redest zu viel“ ein „so zeigst du Nähe“ macht.'
+  },
+  maske: {
+    name:'Maske',
+    lead:'Du kannst „normal“ wirken — Augenkontakt halten, Smalltalk führen, ruhig bleiben. Es funktioniert. Es kostet nur enorm viel, und keiner sieht die Rechenleistung, die im Hintergrund läuft.',
+    bridge:'Dazu kommt oft, dass schon ein kühler Tonfall oder eine knappe Nachricht dich innerlich abstürzen lässt (ja, das hat einen Namen: RSD). Du maskierst, um diesem Schmerz zu entgehen — und erschöpfst dich dabei. Was du brauchst, sind Menschen, bei denen du weniger so tun musst.',
+    ctaHead:'Der Guide hilft dir, genau das zu erklären.',
+    ctaText:'Trag dich ein, und ich schicke dir einen Einblick in „So bin ich“ — damit dein Umfeld versteht, was Masking kostet und wann etwas keine Kritik an dir war.'
+  }
+};
+
+/* ============================================================
+   LOGIK
+   ============================================================ */
+let current = 0;
+const answersGiven = []; // speichert Typ-Schlüssel pro Frage
+
+const elStart = document.getElementById('start');
+const elQuiz = document.getElementById('quiz');
+const elResult = document.getElementById('result');
+
+function show(el){
+  [elStart, elQuiz, elResult].forEach(s=>s.classList.remove('active'));
+  el.classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function startQuiz(){
+  if(window.fbq) fbq('trackCustom','QuizStart');
+  current = 0;
+  answersGiven.length = 0;
+  show(elQuiz);
+  renderQuestion();
+}
+
+function renderQuestion(){
+  const Q = QUESTIONS[current];
+
+  // progress bar
+  const prog = document.getElementById('progress');
+  prog.innerHTML = '';
+  QUESTIONS.forEach((_,i)=>{
+    const s = document.createElement('span');
+    if(i < current) s.className = 'done';
+    else if(i === current) s.className = 'current';
+    prog.appendChild(s);
+  });
+
+  document.getElementById('qcount').textContent = 'Frage ' + (current+1) + ' von ' + QUESTIONS.length;
+  document.getElementById('qtext').textContent = Q.q;
+
+  const box = document.getElementById('answers');
+  box.innerHTML = '';
+  Q.a.forEach(ans=>{
+    const b = document.createElement('button');
+    b.className = 'answer';
+    b.textContent = ans.text;
+    b.onclick = ()=>pick(ans.t);
+    box.appendChild(b);
+  });
+  // re-trigger entry animation
+  elQuiz.classList.remove('active'); void elQuiz.offsetWidth; elQuiz.classList.add('active');
+}
+
+function pick(type){
+  answersGiven[current] = type;
+  if(current < QUESTIONS.length - 1){
+    current++;
+    renderQuestion();
+  } else {
+    finish();
+  }
+}
+
+function finish(){
+  // auszählen
+  const tally = {};
+  answersGiven.forEach(t=> tally[t] = (tally[t]||0)+1 );
+  let winner = answersGiven[0], max = 0;
+  // Reihenfolge der ersten Antwort bei Gleichstand bevorzugen
+  answersGiven.forEach(t=>{
+    if(tally[t] > max){ max = tally[t]; winner = t; }
+  });
+
+  const R = RESULTS[winner];
+  document.getElementById('resultType').innerHTML = '<span class="mark">'+R.name+'</span>';
+  document.getElementById('resultLead').textContent = R.lead;
+  document.getElementById('resultBridge').textContent = R.bridge;
+  document.getElementById('ctaHead').textContent = R.ctaHead;
+  document.getElementById('ctaText').textContent = R.ctaText;
+
+  // Hidden Fields für MailerLite befüllen
+  document.getElementById('field_typ').value = R.name;
+  document.getElementById('field_antworten').value = answersGiven.join(',');
+
+  if(window.fbq) fbq('track','Lead',{content_name:'Kommunikations-Quiz', quiz_typ:R.name});
+
+  show(elResult);
+}
+
+function restart(){
+  current = 0;
+  answersGiven.length = 0;
+  show(elStart);
+}
+</script>
+</body>
+</html>
